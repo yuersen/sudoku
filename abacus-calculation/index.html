@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f4ead7">
+<title>小小算盘屋</title>
+<style>
+:root{--paper:#f4ead7;--paper-deep:#e9d8bd;--ink:#2d392f;--muted:#6b7668;--green:#2e6b4e;--green-dark:#1e4936;--beam:#718b63;--wood:#a86b3f;--wood-dark:#744126;--red:#e36f52;--cream:#fffaf0;--gold:#f4bd58;--line:#cdbd9f;font-family:"Baskerville","STKaiti","KaiTi","Microsoft YaHei",serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}html{background:var(--paper)}body{margin:0;min-width:320px;background:radial-gradient(circle at 12% 10%,#fff7df 0 2px,transparent 3px) 0 0/42px 42px,var(--paper)}button,select{font:inherit;color:inherit;touch-action:manipulation;-webkit-tap-highlight-color:transparent}button{cursor:pointer;min-width:48px;min-height:48px}button:focus-visible,select:focus-visible{outline:3px solid #d28131;outline-offset:3px}button:active:not(:disabled){transform:translateY(2px)}[hidden]{display:none!important}.shell{width:min(100%,960px);min-height:100vh;min-height:100dvh;margin:auto;padding:22px max(18px,env(safe-area-inset-right)) calc(30px + env(safe-area-inset-bottom)) max(18px,env(safe-area-inset-left));overflow:hidden}.brand{display:flex;align-items:center;gap:11px;font-weight:900;letter-spacing:2px;color:var(--green-dark)}.brand-mark{display:grid;grid-template-columns:repeat(2,9px);gap:3px;transform:rotate(-8deg)}.brand-mark i{width:9px;height:9px;border-radius:50%;background:var(--red)}.brand-mark i:nth-child(2),.brand-mark i:nth-child(3){background:var(--gold)}.brand-mark i:last-child{background:var(--green)}.edition{margin-left:auto;color:var(--muted);font:12px "Microsoft YaHei",sans-serif;letter-spacing:0}.hero{display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px;padding:54px 0 36px}.eyebrow{font:700 12px "Microsoft YaHei",sans-serif;letter-spacing:3px;color:var(--green)}h1,h2,h3,p{margin-top:0}.hero h1{font-size:clamp(42px,7vw,76px);line-height:1.08;margin:13px 0 17px;letter-spacing:4px}.hero h1 em{font-style:normal;color:var(--red);position:relative}.hero h1 em:after{content:"";position:absolute;left:2px;right:-7px;bottom:-4px;height:9px;border-radius:50%;background:#f4bd5890;transform:rotate(-2deg);z-index:-1}.hero p,.intro-copy{font:15px/1.9 "Microsoft YaHei",sans-serif;color:var(--muted)}.hero-art{height:220px;position:relative;display:grid;place-items:center}.hero-art:before{content:"";width:180px;height:150px;border-radius:50%;background:#e4c79a;box-shadow:12px 13px 0 #c99c69;transform:rotate(-7deg)}.hero-art span{position:absolute;font-size:83px;transform:rotate(-8deg);color:var(--red)}.hero-art:after{content:"✦";position:absolute;right:9%;top:11%;color:var(--green);font-size:44px}.panel{background:#fffaf0d9;border:1.5px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 8px 0 #d7c4a4;margin:16px 0}.panel h2{font-size:20px;margin-bottom:14px}.mode-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.mode{border:2px solid var(--green-dark);border-radius:21px;padding:22px;text-align:left;background:#e3edcf;box-shadow:4px 5px 0 #afc296;transition:transform .2s}.mode:nth-child(2){background:#f9dec3;box-shadow:4px 5px 0 #dfb18f}.mode:hover{transform:translateY(-3px)}.mode .icon{font-size:33px}.mode strong{display:block;font-size:21px;margin:9px 0 5px}.mode small{display:block;color:#526454;font:13px/1.6 "Microsoft YaHei",sans-serif}.stat-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.stat{background:#f1e4ca;border-radius:13px;padding:10px 15px;font:13px "Microsoft YaHei",sans-serif;color:var(--muted)}.stat b{color:var(--green-dark);font-size:17px}.notice{color:#785d3e;background:#fff1cc;border-left:4px solid var(--gold);padding:11px 14px;border-radius:9px;font:13px/1.6 "Microsoft YaHei",sans-serif}.footer{text-align:center;color:var(--muted);font:11px "Microsoft YaHei",sans-serif;padding:24px 0}.topbar{display:flex;align-items:center;gap:12px;margin:22px 0}.back{border:1.5px solid var(--line);border-radius:13px;background:var(--cream);padding:9px 14px}.topbar strong{font-size:20px}.topbar .spacer{margin-left:auto;color:var(--muted);font:13px "Microsoft YaHei",sans-serif}.learn-layout,.practice-layout{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(270px,.8fr);gap:22px;align-items:start}.lesson-card,.question-card{background:var(--cream);border:2px solid var(--green-dark);border-radius:27px;padding:22px;box-shadow:6px 7px 0 #c7b394}.lesson-card{text-align:center}.number-display{font-size:clamp(44px,8vw,72px);font-weight:900;color:var(--red);margin:5px 0}.breakdown{font:15px "Microsoft YaHei",sans-serif;color:var(--muted);min-height:27px}.abacus-wrap{margin:16px auto 5px;max-width:650px;overflow:visible}.abacus{position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,6vw,70px);padding:62px 24px 22px;background:linear-gradient(145deg,#bd7d4b,#8f512f);border:12px solid #744126;border-radius:22px;box-shadow:inset 0 0 0 3px #d19a63,7px 8px 0 #b99b78}.abacus:before,.abacus:after{content:"";position:absolute;left:13px;right:13px;height:12px;border-radius:8px;background:#d2a06a;box-shadow:inset 0 -3px 0 #744126}.abacus:before{top:22px}.abacus:after{bottom:10px}.rod{position:relative;display:grid;grid-template-rows:100px 18px 1fr;gap:10px;min-height:285px;padding:0 5px}.rod:before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;border-radius:8px;background:#e0bd86;transform:translateX(-50%);box-shadow:inset 2px 0 #9e6038}.rod-label{position:absolute;top:-46px;left:50%;transform:translateX(-50%);z-index:2;white-space:nowrap;color:#fff8e8;font:700 16px "Microsoft YaHei",sans-serif}.rod-value{position:absolute;right:0;top:-45px;color:#ffe0a4;font:bold 18px "Microsoft YaHei",sans-serif}.upper-zone,.lower-zone{display:flex;justify-content:center;align-items:center;gap:3px;z-index:1}.lower-zone{align-items:flex-end;padding-bottom:5px}.bead{position:relative;width:clamp(48px,9vw,68px);height:58px;border:0;border-radius:48% 48% 43% 43%;background:var(--red);box-shadow:inset 7px -7px 0 #b84f3d,0 3px 0 #6c3d2b;transition:transform .22s ease,filter .22s}.bead.upper{transform:translateY(32px)}.bead.upper.active{transform:translateY(-12px)}.bead.lower{transform:translateY(8px)}.bead.lower.active{transform:translateY(-14px)}.bead.active{background:var(--gold);box-shadow:inset 7px -7px 0 #d99131,0 3px 0 #6c3d2b}.beam{height:18px;border-radius:8px;background:var(--beam);box-shadow:inset 0 -4px 0 #3d5940;z-index:3}.label-row{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;color:#fff8e8;font:12px "Microsoft YaHei",sans-serif;margin-top:7px}.controls{display:grid;gap:12px}.card{background:#fffaf0d9;border:1.5px solid var(--line);border-radius:20px;padding:18px}.card h2{font-size:18px;margin-bottom:9px}.card p{font:13px/1.7 "Microsoft YaHei",sans-serif;color:var(--muted)}.quick-numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.quick-numbers button,.number-select{background:#f1e4ca;border:1.5px solid #d4bf99;border-radius:11px;padding:8px;font-weight:800;min-height:48px}.number-select{width:100%;font:16px "Microsoft YaHei",sans-serif}.guide{display:flex;gap:9px;align-items:flex-start;width:100%;border:0;border-bottom:1px solid #e4d6bf;background:transparent;text-align:left;padding:11px 3px}.guide:last-child{border-bottom:0}.guide b{color:var(--red)}.guide span{font:13px/1.5 "Microsoft YaHei",sans-serif}.primary{border:0;border-radius:15px;background:var(--green);color:#fffaf0;font:700 16px "Microsoft YaHei",sans-serif;padding:13px 22px;box-shadow:0 4px 0 var(--green-dark)}.secondary{border:1.5px solid var(--line);border-radius:14px;background:#f1e4ca;padding:11px 17px;font:14px "Microsoft YaHei",sans-serif}.button-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}.question-card{text-align:center}.equation{font-size:clamp(38px,7vw,65px);font-weight:900;margin:12px 0;color:var(--green-dark)}.current-number{font:15px "Microsoft YaHei",sans-serif;color:var(--muted);margin-bottom:12px}.feedback{min-height:55px;border-radius:14px;padding:12px;margin-top:15px;background:#edf1dd;font:14px/1.7 "Microsoft YaHei",sans-serif;text-align:left}.feedback.good{background:#e1efcf;color:#245d3f}.feedback.try{background:#fff0cf;color:#805c25}.progress{font:12px "Microsoft YaHei",sans-serif;color:var(--muted)}.hint{font:13px/1.6 "Microsoft YaHei",sans-serif;color:var(--muted);background:#fff0cf;border-radius:12px;padding:11px;margin-top:12px}.result{text-align:center;padding:38px 20px}.result .stars{font-size:52px;color:#d4932b;letter-spacing:5px}.result h1{font-size:35px}.pop{animation:pop .35s ease-out}@keyframes pop{50%{transform:scale(1.05)}}@media(max-width:700px){.hero{grid-template-columns:1fr;padding:34px 0 22px}.hero-art{height:125px}.hero-art:before{width:120px;height:100px}.hero-art span{font-size:56px}.learn-layout,.practice-layout{grid-template-columns:1fr}.abacus{padding-left:12px;padding-right:12px}.rod{min-height:265px}.bead{width:54px;height:53px}.mode-grid{gap:10px}.mode{padding:16px}.mode strong{font-size:18px}.panel{padding:16px}}@media(min-width:701px){.lesson-card,.question-card{position:sticky;top:18px}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}@media(max-width:390px){.shell{padding-left:13px;padding-right:13px}.abacus{gap:8px;padding-left:5px;padding-right:5px;border-width:8px}.bead{width:47px;height:48px}.rod{min-height:245px}.upper-zone,.lower-zone{gap:0}.quick-numbers{grid-template-columns:repeat(5,1fr)}.quick-numbers button{padding:5px 2px}}
+/* Lower beads form a continuous vertical group beside the beam. */
+.abacus{gap:16px;padding:56px 10px 20px}.rod{grid-template-rows:104px 18px 248px;gap:0;min-height:0;padding:0;min-width:0}
+.upper-zone{align-items:flex-start;padding:0}.lower-zone{flex-direction:column;justify-content:flex-start;align-items:center;padding:0;gap:0}
+.bead{flex-shrink:0;width:56px;height:52px;min-width:48px;min-height:48px}
+.bead.upper,.bead.upper:active{transform:translateY(0)}.bead.upper.active,.bead.upper.active:active{transform:translateY(52px)}
+.bead.lower,.bead.lower:active{transform:translateY(40px)}.bead.lower.active,.bead.lower.active:active{transform:translateY(0)}
+.rod-label{top:-36px}.rod-value{position:static;text-align:center;grid-row:4;color:#fff8e8;font-size:14px;padding-top:8px}
+.upper-zone{grid-row:1}.beam{grid-row:2}.lower-zone{grid-row:3}button:disabled{cursor:default}.guide[aria-pressed="true"]{background:#e3edcf}
+@media(max-width:700px){.lesson-card,.question-card{padding:16px}.topbar,.brand{flex-wrap:wrap}.edition{font-size:11px}}
+@media(max-width:390px){.abacus{gap:12px;padding:52px 8px 20px}.bead{width:48px;height:52px}.rod{min-height:0}.quick-numbers{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<main class="shell">
+<header class="brand"><span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span>小小算盘屋</span><span class="edition">给二年级的小小数学家</span></header>
+<p id="storage-note" class="notice" role="status" hidden></p>
+<button id="sound-toggle" class="secondary" aria-pressed="false">音效：关</button><section id="home">
+<header class="hero"><div><span class="eyebrow">动一动，数字就会说话</span><h1>把数字<br>拨成<em>珠子</em>！</h1><p>先认识算盘，再用自己的小手<br>完成简单的加减题。</p></div><div class="hero-art" aria-hidden="true"><span>＋</span></div></header>
+<div class="panel"><div class="stat-row"><span class="stat">练习 <b id="practice-count">0</b> 次</span><span class="stat">答对 <b id="correct-count">0</b> 题</span><span class="stat">今天也来拨一拨吧</span></div></div>
+<div class="mode-grid"><button class="mode" data-view="learn"><span class="icon" aria-hidden="true">🧮</span><strong>认识算盘</strong><small>看看上珠、下珠和十位个位怎样表示数字</small></button><button class="mode" data-view="practice"><span class="icon" aria-hidden="true">🌱</span><strong>加减练习</strong><small>在算盘上拨出答案，慢慢练成小高手</small></button></div>
+<p class="notice" style="margin-top:18px">先从简单题开始，不进位、不退位。每一次拨动，都是一次发现。</p><footer class="footer">无需登录 · 不收集隐私 · 离线也能学习</footer>
+</section>
+<section id="learn" hidden><div class="topbar"><button class="back" data-home>← 首页</button><strong>认识算盘</strong><span class="spacer">先看一看，再试一试</span></div><div class="learn-layout"><div class="lesson-card"><span class="eyebrow">现在算盘上是</span><div id="learn-number" class="number-display">0</div><div id="learn-breakdown" class="breakdown">0：没有珠子靠梁</div><div id="learn-abacus" class="abacus-wrap"></div><div class="label-row" style="color:var(--muted)"><span>● 靠近横梁的珠子才计数</span><span>● 红色是离梁，黄色是靠梁</span></div></div><aside class="controls"><div class="card"><h2>点一个数字看看</h2><div id="quick-numbers" class="quick-numbers"></div><label style="display:block;margin-top:12px;font:13px 'Microsoft YaHei',sans-serif;color:var(--muted)" for="number-select">选择 0–99</label><select id="number-select" class="number-select"></select></div><div class="card"><h2>四个小发现</h2><p id="guide-detail" aria-live="polite">点击下面的小发现，认识算盘。</p><button class="guide" data-guide="0"><b>①</b><span><strong>横梁</strong>是读数的基准，靠梁才算数。</span></button><button class="guide" data-guide="1"><b>②</b><span><strong>下珠</strong>个位每颗是 1，十位每颗是 10。</span></button><button class="guide" data-guide="2"><b>③</b><span><strong>上珠</strong>个位是 5，十位是 50。</span></button><button class="guide" data-guide="3"><b>④</b><span>左档是<strong>十位</strong>，右档是<strong>个位</strong>。</span></button></div><div class="card"><p style="margin:0">💡 现在试着点击珠子，看看数字会怎样变化！</p></div></aside></div></section>
+<section id="practice" hidden><div class="topbar"><button class="back" data-home>← 首页</button><strong>加减练习</strong><span id="practice-progress" class="spacer">第 1 题</span></div><div class="practice-layout"><div class="question-card"><span class="eyebrow">请在算盘上拨出答案</span><div id="equation" class="equation">—</div><div id="practice-abacus" class="abacus-wrap"></div><div id="current-number" class="current-number">当前是 0</div><div class="button-row"><button id="check" class="primary">检查答案</button><button id="hint-button" class="secondary">一步提示</button></div><div id="feedback" class="feedback" aria-live="polite">慢慢拨，先看看个位。</div><div id="hint" class="hint" hidden></div></div><aside class="controls"><div class="card"><h2>小口诀</h2><p>右边个位：上珠是 5，下珠每颗是 1。左边十位：上珠是 50，下珠每颗是 10。靠梁才计数。</p><p style="margin:0">本轮只练习简单的、不进位不退位的题目。</p></div><div class="card"><div class="stat-row"><span class="stat">本轮答对 <b id="round-correct">0</b> 题</span><span class="stat">已作答 <b id="round-total">0</b> 题</span></div></div><button id="next-question" class="primary" hidden>下一题 →</button></aside></div></section>
+<section id="result" class="result" hidden><div id="result-stars" class="stars">★★★</div><h1>今天的算盘真闪亮！</h1><p id="result-copy" class="intro-copy"></p><button class="primary" data-home>再练一题 →</button></section>
+</main>
+<script id="abacus-core">
+(() => {
+  'use strict';
+  const integer=(v,min,max)=>Number.isInteger(v)&&v>=min&&v<=max;
+  const rodValue=rod=>{if(!validRod(rod))throw new RangeError('非法档位');return (rod.upper?5:0)+rod.lower;};
+  const cloneState=state=>({tens:{...state.tens},ones:{...state.ones}});
+  function validRod(rod){return !!rod&&typeof rod.upper==='boolean'&&integer(rod.lower,0,4);}
+  function isValidAbacusState(state){return !!state&&validRod(state.tens)&&validRod(state.ones);}
+  function setRodValue(rod,value){if(!validRod(rod)||!integer(value,0,9))throw new RangeError('非法档位');return {upper:value>=5,lower:value%5};}
+  function numberToAbacus(number){if(!integer(number,0,99))throw new RangeError('数字必须在 0 到 99');return {tens:setRodValue({upper:false,lower:0},Math.floor(number/10)),ones:setRodValue({upper:false,lower:0},number%10)};}
+  function abacusToNumber(state){if(!isValidAbacusState(state))throw new RangeError('非法算盘状态');return rodValue(state.tens)*10+rodValue(state.ones);}
+  function toggleUpper(state,rodName){if(!isValidAbacusState(state)||!['tens','ones'].includes(rodName))throw new RangeError('非法操作');const next=cloneState(state);next[rodName].upper=!next[rodName].upper;return next;}
+  // Index 0 is nearest the beam. Clicking an inactive bead brings all beads above it
+  // toward the beam; clicking an active bead moves it and all beads below away.
+  function toggleLower(state,rodName,index){
+    if(!isValidAbacusState(state)||!['tens','ones'].includes(rodName)||!integer(index,0,3))throw new RangeError('非法下珠');
+    const next=cloneState(state);
+    next[rodName].lower=index<state[rodName].lower?index:index+1;
+    return next;
+  }
+  function defaults(){return {version:1,stats:{practiceCount:0,correctCount:0,lastMode:'learn'}};}
+  function sanitizeStats(raw){const base=defaults().stats;let data;try{data=typeof raw==='string'?JSON.parse(raw):raw;}catch{return base;}if(!data||data.version!==1)return base;return {practiceCount:integer(data.practiceCount,0,999999)?data.practiceCount:0,correctCount:integer(data.correctCount,0,999999)&&integer(data.practiceCount,0,999999)?Math.min(data.correctCount,data.practiceCount):0,lastMode:['learn','practice'].includes(data.lastMode)?data.lastMode:'learn'};}
+  const questions=[];
+  for(let left=0;left<=20;left++)for(let right=1;right<=20;right++){
+    if(left+right<=20&&left%10+right%10<10)questions.push({left,right,operation:'+',expected:left+right});
+    if(left>=right&&left%10>=right%10)questions.push({left,right,operation:'-',expected:left-right});
+  }
+  function makeQuestion(rng=Math.random,previous=null){
+    const pool=questions.filter(q=>!previous||q.left!==previous.left||q.right!==previous.right||q.operation!==previous.operation);
+    const sample=rng();if(!Number.isFinite(sample)||sample<0||sample>=1)throw new RangeError('非法随机数');
+    return {...pool[Math.floor(sample*pool.length)]};
+  }
+  function nextAction(state,target){
+    abacusToNumber(state);const goal=numberToAbacus(target);
+    for(const rod of ['ones','tens']){
+      const place=rod==='ones'?'个位':'十位';
+      if(state[rod].upper!==goal[rod].upper)return {rod,type:'upper',text:`${place}上珠向${goal[rod].upper?'下靠梁':'上离梁'}。`};
+      if(state[rod].lower!==goal[rod].lower){
+        const add=state[rod].lower<goal[rod].lower,index=add?goal[rod].lower-1:goal[rod].lower;
+        return {rod,type:'lower',index,text:`${place}：点击从梁往下数第 ${index+1} 颗下珠，向${add?'上靠梁':'下离梁'}并带动珠组，让 ${goal[rod].lower} 颗下珠靠梁。`};
+      }
+    }
+    return null;
+  }
+  function explainOperation(q){
+    const from=numberToAbacus(q.left),to=numberToAbacus(q.expected),steps=[];
+    for(const rod of ['ones','tens']){
+      const a=from[rod],b=to[rod],place=rod==='ones'?'个位':'十位';
+      if(a.upper===b.upper&&a.lower===b.lower){steps.push(`${place}保持不变`);continue;}
+      if(a.upper!==b.upper&&a.lower!==b.lower)steps.push(`${place}进行五珠交换：1 颗上珠相当于 5 颗下珠的数值`);
+      if(a.upper!==b.upper)steps.push(`${place}上珠向${b.upper?'下靠梁':'上离梁'}，${b.upper?'加上':'减去'}${rod==='ones'?5:50}`);
+      if(a.lower!==b.lower)steps.push(`${place}下珠从 ${a.lower} 颗靠梁变成 ${b.lower} 颗，向${b.lower>a.lower?'上拨入':'下拨开'} ${Math.abs(b.lower-a.lower)} 颗`);
+    }
+    return `${q.left} ${q.operation} ${q.right} = ${q.expected}：${steps.join('；')}。`;
+  }
+  globalThis.AbacusCore={numberToAbacus,abacusToNumber,getRodValue:rodValue,setRodValue,isValidAbacusState,toggleUpper,toggleLower,makeQuestion,nextAction,explainOperation,defaults,sanitizeStats};
+})();
+</script>
+<script>
+(() => {
+  'use strict';
+  const C = globalThis.AbacusCore, $ = id => document.getElementById(id), KEY = 'abacus-calculation-v1';
+  let stats = C.defaults().stats, learnNumber = 0, practice = null, sound = false, audio = null;
+  function warning() { $('storage-note').hidden = false; $('storage-note').textContent = '暂时不能保存统计，但你仍然可以继续学习。'; }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ version: 1, ...stats })); } catch { warning(); } }
+  try { stats = C.sanitizeStats(localStorage.getItem(KEY)); } catch { warning(); }
+  function play() {
+    if (!sound) return;
+    try {
+      const Audio = globalThis.AudioContext || globalThis.webkitAudioContext;
+      if (!Audio) return;
+      if (!audio) audio = new Audio();
+      const tone = () => {
+        const oscillator = audio.createOscillator(), gain = audio.createGain();
+        oscillator.frequency.value = 660;
+        gain.gain.setValueAtTime(.07, audio.currentTime);
+        gain.gain.exponentialRampToValueAtTime(.001, audio.currentTime + .09);
+        oscillator.connect(gain); gain.connect(audio.destination);
+        oscillator.start(); oscillator.stop(audio.currentTime + .1);
+        oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+      };
+      if (audio.state === 'suspended') audio.resume().then(tone).catch(() => {}); else tone();
+    } catch { /* Optional sound must never block learning. */ }
+  }
+  $('sound-toggle').setAttribute('aria-pressed', 'false');
+  $('sound-toggle').onclick = () => {
+    sound = !sound; $('sound-toggle').textContent = `音效：${sound ? '开' : '关'}`;
+    $('sound-toggle').setAttribute('aria-pressed', String(sound)); play();
+  };
+  function renderHome() { $('practice-count').textContent = stats.practiceCount; $('correct-count').textContent = stats.correctCount; }
+  function show(name) {
+    for (const id of ['home', 'learn', 'practice', 'result']) $(id).hidden = id !== name;
+    if (name === 'learn' || name === 'practice') { stats = { ...stats, lastMode: name }; save(); }
+    if (name === 'home') renderHome();
+    if (name === 'learn') renderLearn();
+    if (name === 'practice') renderPractice();
+  }
+  function breakdown(n) {
+    if (!n) return '0：没有珠子靠梁';
+    if (n < 5) return `${n} = ${n} 颗下珠，每颗是 1`;
+    if (n < 10) return `${n} = 5 + ${n - 5}`;
+    return `${n} = ${Math.floor(n / 10)} 个十 + ${n % 10} 个一`;
+  }
+  function createAbacus(state, change, locked = false) {
+    const wrap = document.createElement('div'); wrap.className = 'abacus';
+    for (const rodName of ['tens', 'ones']) {
+      const rod = document.createElement('div'); rod.className = 'rod';
+      const place = rodName === 'tens' ? '十位' : '个位';
+      const label = document.createElement('div'); label.className = 'rod-label'; label.textContent = `${place}档`;
+      const value = document.createElement('div'); value.className = 'rod-value'; value.textContent = `档值 ${C.getRodValue(state[rodName])}`;
+      const upper = document.createElement('div'); upper.className = 'upper-zone';
+      const lower = document.createElement('div'); lower.className = 'lower-zone';
+      const beam = document.createElement('div'); beam.className = 'beam'; beam.setAttribute('aria-label', '横梁');
+      function button(type, index, active) {
+        const b = document.createElement('button'); b.className = `bead ${type}${active ? ' active' : ''}`; b.disabled = locked;
+        b.setAttribute('type', 'button'); b.setAttribute('aria-pressed', String(active));
+        b.setAttribute('data-bead', `${rodName}-${type}-${index}`);
+        b.setAttribute('aria-label', `${place}${type === 'upper' ? '上珠' : `第 ${index + 1} 颗下珠`}，当前${active ? '靠梁' : '离梁'}，点击${active ? '离梁' : '靠梁'}${type === 'lower' ? '并带动连续珠组' : ''}`);
+        // Native click supports pointer, touch and keyboard once, without a second touchend handler.
+        b.onclick = () => {
+          if (locked) return;
+          play();
+          change(type === 'upper' ? C.toggleUpper(state, rodName) : C.toggleLower(state, rodName, index), `${rodName}-${type}-${index}`);
+        };
+        return b;
+      }
+      upper.append(button('upper', 0, state[rodName].upper));
+      for (let i = 0; i < 4; i++) lower.append(button('lower', i, i < state[rodName].lower));
+      rod.append(label, value, upper, beam, lower); wrap.append(rod);
+    }
+    return wrap;
+  }
+  function restoreFocus(container, key) {
+    if (key && container.querySelector) {
+      const b = container.querySelector(`[data-bead="${key}"]`);
+      if (b) b.focus({ preventScroll: true });
+    }
+  }
+  function renderLearn(key) {
+    $('learn-number').textContent = learnNumber; $('learn-breakdown').textContent = breakdown(learnNumber);
+    $('number-select').value = String(learnNumber);
+    $('learn-abacus').replaceChildren(createAbacus(C.numberToAbacus(learnNumber), (state, focus) => {
+      learnNumber = C.abacusToNumber(state); renderLearn(focus);
+    }));
+    restoreFocus($('learn-abacus'), key);
+  }
+  function newQuestion(previous) {
+    const question = C.makeQuestion(Math.random, previous);
+    practice = { ...practice, question, state: C.numberToAbacus(question.left), attempted: false, solved: false,
+      feedback: '慢慢拨，靠梁才计数。拨好后检查答案。', feedbackClass: 'feedback', hint: '' };
+    renderPractice();
+  }
+  function startPractice() { practice = { correct: 0, total: 0 }; newQuestion(); show('practice'); }
+  function renderPractice(key) {
+    $('equation').textContent = `${practice.question.left} ${practice.question.operation} ${practice.question.right} = ?`;
+    $('practice-progress').textContent = `第 ${practice.total + (practice.attempted ? 0 : 1)} 题`;
+    $('round-correct').textContent = practice.correct; $('round-total').textContent = practice.total;
+    $('practice-abacus').replaceChildren(createAbacus(practice.state, (state, focus) => {
+      practice = { ...practice, state, feedback: '继续拨一拨，拨好后检查答案。', feedbackClass: 'feedback', hint: '' };
+      renderPractice(focus);
+    }, practice.solved));
+    $('current-number').textContent = `当前是 ${C.abacusToNumber(practice.state)}`;
+    $('feedback').textContent = practice.feedback; $('feedback').className = practice.feedbackClass;
+    $('hint').hidden = !practice.hint; $('hint').textContent = practice.hint;
+    $('check').disabled = practice.solved; $('hint-button').disabled = practice.solved;
+    $('next-question').hidden = !practice.solved; restoreFocus($('practice-abacus'), key);
+  }
+  function check() {
+    if (!practice || practice.solved) return;
+    const answer = C.abacusToNumber(practice.state), correct = answer === practice.question.expected, first = !practice.attempted;
+    practice = { ...practice, attempted: true, solved: correct, total: practice.total + (first ? 1 : 0),
+      correct: practice.correct + (correct ? 1 : 0), hint: '',
+      feedback: `${correct ? '太棒了！' : `现在是 ${answer}，可以继续试。正确答案是 ${practice.question.expected}。`}${C.explainOperation(practice.question)}`,
+      feedbackClass: correct ? 'feedback good' : 'feedback try' };
+    stats = { ...stats, practiceCount: Math.min(999999, stats.practiceCount + (first ? 1 : 0)),
+      correctCount: Math.min(999999, stats.correctCount + (correct ? 1 : 0)) };
+    save(); renderHome(); renderPractice();
+    if (correct) { play(); $('next-question').focus(); }
+  }
+  const guides = [
+    '横梁是中间的绿色横条。上珠向下靠梁，下珠向上靠梁，只有靠梁的珠子才计数。',
+    '下珠有四颗：个位每颗是 1，十位每颗是 10。点击离梁珠带动上方珠一起靠梁；点击靠梁珠带动下方珠离梁。',
+    '每档只有一颗上珠，向下靠梁才计数。个位上珠是 5，十位上珠是 50，离梁不计数。',
+    '档是穿过珠子的竖杆。左档是十位，右档是个位。左边 3 个十，右边 2 个一，合起来是 32。'
+  ];
+  document.querySelectorAll('[data-guide]').forEach(b => b.onclick = () => {
+    const step = Number(b.dataset.guide); $('guide-detail').textContent = guides[step];
+    document.querySelectorAll('[data-guide]').forEach(item => item.setAttribute('aria-pressed', String(item === b)));
+    learnNumber = [0, 4, 5, 32][step]; renderLearn();
+  });
+  $('quick-numbers').replaceChildren(...[0, 5, 8, 10, 15, 20, 42, 55, 99].map(n => {
+    const b = document.createElement('button'); b.textContent = n; b.onclick = () => { learnNumber = n; renderLearn(); }; return b;
+  }));
+  for (let n = 0; n <= 99; n++) { const o = document.createElement('option'); o.value = n; o.textContent = n; $('number-select').append(o); }
+  $('number-select').onchange = e => { learnNumber = Number(e.target.value); renderLearn(); };
+  document.querySelectorAll('[data-view]').forEach(b => b.onclick = () => b.dataset.view === 'learn' ? show('learn') : startPractice());
+  document.querySelectorAll('[data-home]').forEach(b => b.onclick = () => show('home')); $('check').onclick = check;
+  $('hint-button').onclick = () => {
+    if (!practice || practice.solved) return;
+    const action = C.nextAction(practice.state, practice.question.expected);
+    practice = { ...practice, hint: action ? action.text : '已经拨好了，点击“检查答案”吧！' }; renderPractice();
+  };
+  $('next-question').onclick = () => { if (practice && practice.solved) newQuestion(practice.question); };
+  show('home');
+})();
+</script>
+</body></html>
